@@ -36,6 +36,7 @@ import { initReactI18next } from "react-i18next";
 import { LOCALES, DEFAULT_LOCALE, type Locale } from "./registry.js";
 import en from "./locales/en.json";
 import ru from "./locales/ru.json";
+import zh from "./locales/zh.json";
 
 /**
  * Bundled translation resources, keyed by locale → namespace. The namespace is
@@ -45,6 +46,7 @@ import ru from "./locales/ru.json";
 export const RESOURCES = {
 	en: { translation: en },
 	ru: { translation: ru },
+	zh: { translation: zh },
 } as const;
 
 let initialized = false;

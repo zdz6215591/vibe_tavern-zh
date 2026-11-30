@@ -46,6 +46,7 @@ export interface LocaleDef {
 export const LOCALES: readonly LocaleDef[] = [
   { id: "en", label: "English" },
   { id: "ru", label: "Русский", match: ["ru"] },
+  { id: "zh", label: "简体中文", match: ["zh"] },
 ];
 
 /** Union of all locale ids. The canonical `Locale` type. */
