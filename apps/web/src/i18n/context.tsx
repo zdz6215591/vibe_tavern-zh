@@ -26,6 +26,13 @@ interface LocaleContextValue {
   ready: boolean;
 }
 
+/**
+ * BCP-47 tag written to `<html lang>` per locale. Only entries that differ from
+ * the registry id need to exist; `zh` maps to `zh-Hans` so browsers pick
+ * Simplified Chinese glyph variants and CJK line-breaking rules.
+ */
+const HTML_LANG: Partial<Record<Locale, string>> = { zh: "zh-Hans" };
+
 const LocaleContext = createContext<LocaleContextValue>({
   locale: DEFAULT_LOCALE,
   t: (key) => key,
@@ -70,6 +77,16 @@ export function LocaleProvider({ children, initialLocale }: {
     // update above triggers the re-render that repaints already-rendered text.
     i18next.changeLanguage(normalized);
   }, []);
+
+  // Keep `<html lang>` in sync with the active locale. The document ships with a
+  // hardcoded `lang="ru"`, so without this the attribute lies about the page for
+  // every other locale: browsers pick CJK glyph variants and line-breaking rules
+  // from it, and screen readers take their pronunciation from it. `zh-Hans`
+  // (not bare `zh`) so CJK font fallback prefers Simplified metrics.
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+    document.documentElement.lang = HTML_LANG[locale] ?? locale;
+  }, [locale]);
 
   // `t` reads the active locale from the i18next instance at call time. It is
   // keyed on `locale` so its identity changes on a switch, which (together with
