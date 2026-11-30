@@ -1,6 +1,6 @@
 /**
- * Dynamic Relationship Progression
- * Character's behavior evolves based on conversation length
+ * 动态关系进展
+ * 角色的行为会随对话长度演变
  */
 const count = context.chat.messageCount;
 if (count < 5) {

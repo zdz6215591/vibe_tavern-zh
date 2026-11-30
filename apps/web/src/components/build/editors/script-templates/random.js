@@ -1,6 +1,6 @@
 /**
- * Random Event (5% chance each turn)
- * Adds ambient flavor to the scene
+ * 随机事件（每回合 5% 概率）
+ * 为场景增添环境氛围
  */
 if (Math.random() < 0.05) {
   const events = [

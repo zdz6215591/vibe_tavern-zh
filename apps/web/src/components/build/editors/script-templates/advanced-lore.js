@@ -1,11 +1,11 @@
 /**
- * Advanced Lorebook System
- * Comprehensive world-building with priorities, filters, and recursive activation
+ * 进阶世界书系统
+ * 基于优先级、过滤器与递归激活的完整世界观构建
  */
 const last = context.chat.lastMessage.toLowerCase();
 const count = context.chat.messageCount;
 
-// === LORE DATABASE ===
+// === 世界书数据库 ===
 const entries = [
   {
     keywords: ['eldoria', 'kingdom', 'realm'],
@@ -58,11 +58,11 @@ const entries = [
   }
 ];
 
-// === ACTIVATION ENGINE ===
+// === 激活引擎 ===
 const activated = [];
 const triggered = [];
 
-// First pass: direct keyword matches
+// 第一遍：直接关键词匹配
 for (const entry of entries) {
   if (count < entry.minMessages) continue;
   if (!entry.keywords.some(kw => last.includes(kw))) continue;
@@ -74,7 +74,7 @@ for (const entry of entries) {
   if (entry.triggers) entry.triggers.forEach(t => triggered.push(t));
 }
 
-// Second pass: recursive activation from triggers
+// 第二遍：由触发词递归激活
 if (triggered.length > 0) {
   for (const entry of entries) {
     if (activated.includes(entry)) continue;
@@ -91,7 +91,7 @@ if (triggered.length > 0) {
   }
 }
 
-// Apply by priority (highest first)
+// 按优先级应用（高优先级在前）
 activated
   .sort((a, b) => b.priority - a.priority)
   .forEach(e => {

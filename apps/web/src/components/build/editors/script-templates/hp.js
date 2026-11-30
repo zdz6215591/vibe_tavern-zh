@@ -1,12 +1,12 @@
 /**
- * HP Tracker
- * Persistent health system with damage/healing
+ * HP 追踪器
+ * 带伤害/治疗结算的持久化生命值系统
  */
 const hp = context.state.get('hp', 100);
 const last = context.chat.lastMessage.toLowerCase();
 let newHp = hp;
 
-// Take damage
+// 受到伤害
 if (last.includes('hit') || last.includes('attack')) {
   const dmg = Math.floor(Math.random() * 15) + 5;
   newHp = Math.max(0, hp - dmg);
@@ -14,7 +14,7 @@ if (last.includes('hit') || last.includes('attack')) {
   context.character.personality += '\n[HP] ' + newHp + '/100 (took ' + dmg + ' damage)';
 }
 
-// Heal
+// 治疗
 if (last.includes('heal') || last.includes('potion')) {
   const heal = Math.floor(Math.random() * 20) + 10;
   newHp = Math.min(100, hp + heal);
@@ -22,7 +22,7 @@ if (last.includes('heal') || last.includes('potion')) {
   context.character.personality += '\n[HP] ' + newHp + '/100 (healed ' + heal + ')';
 }
 
-// Critical state
+// 濒危状态
 if (newHp <= 20 && newHp > 0) {
   context.character.scenario += ' {{char}} is badly wounded and struggling to stay standing.';
 }

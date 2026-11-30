@@ -1,23 +1,23 @@
 /**
- * Fate Die Template
+ * 命运骰模板
  *
- * A classic d20 check against fixed outcome bands. Either the persona or the
- * character may roll; the result is `strict` — a binding outcome plus a short
- * narrative constraint the GM should honor.
+ * 传统的 d20 检定，对照固定的结果区间。用户设定或角色都可以掷骰；
+ * 结果是 `strict` —— 一个具有约束力的结果，外加一段简短的叙事约束，
+ * GM 应当照此处理。
  *
- * Bands:
- *   1          — Critical Setback
- *   2–7        — Setback
- *   8–13       — Mixed / Uncertain
- *   14–19      — Favorable
- *   20         — Critical Opportunity
+ * 区间：
+ *   1          — 严重受挫
+ *   2–7        — 受挫
+ *   8–13       — 混合 / 不确定
+ *   14–19      — 有利
+ *   20         — 关键机遇
  *
- * Dice-script API (see the Dice API reference in the editor):
+ * 骰子脚本 API（参见编辑器中的 Dice API 参考）：
  *   - `context.dice.register({ id, label, notation, actors, resolution, help?, resolve })`
- *     is called once at discovery time; `notation` is declared on the check.
- *   - Inside `resolve()`, the frozen roll context is read from the VM globals:
- *     `context.dice.roll(notation)`, `context.actor`, `context.priorAttempts`.
- *     There is no `attempt` argument — `resolve()` takes none.
+ *     在发现阶段调用一次；`notation` 在检定时声明。
+ *   - 在 `resolve()` 内部，冻结的掷骰上下文从 VM 全局变量读取：
+ *     `context.dice.roll(notation)`、`context.actor`、`context.priorAttempts`。
+ *     这里没有 `attempt` 参数 —— `resolve()` 不接收任何参数。
  */
 context.dice.register({
   id: "fate_die",

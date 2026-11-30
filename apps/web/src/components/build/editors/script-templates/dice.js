@@ -1,16 +1,16 @@
 /**
- * Dice Roller
- * Responds to /roll commands in the latest user message.
+ * 骰子投掷器
+ * 响应最新一条用户消息中的 /roll 命令。
  *
- * Supported syntax:
- *   /roll d20              — single die
- *   /roll 3d6              — multiple dice
- *   /roll 1d20+5           — with +/- modifier
- *   /roll 2d20 adv         — D&D advantage (keep highest)
- *   /roll 2d20 dis         — D&D disadvantage (keep lowest)
+ * 支持的语法：
+ *   /roll d20              — 单颗骰子
+ *   /roll 3d6              — 多颗骰子
+ *   /roll 1d20+5           — 带 +/- 修正值
+ *   /roll 2d20 adv         — D&D 优势（取最高）
+ *   /roll 2d20 dis         — D&D 劣势（取最低）
  *
- * Results are cached per message — regen returns the same numbers.
- * Output is injected as a system message visible to LLM in trace.
+ * 结果按消息缓存 —— 重新生成时返回相同的点数。
+ * 输出会作为系统消息注入，在追踪面板中对 LLM 可见。
  */
 (() => {
   const text = context.chat.lastMessage || '';
@@ -18,7 +18,7 @@
   const matches = [...text.matchAll(cmd)];
   if (matches.length === 0) return;
 
-  // Stable per-message cache — same input message ⇒ same rolls on regen
+  // 每消息稳定缓存 —— 相同的输入消息 ⇒ 重新生成时得到相同的掷骰结果
   const cacheKey = 'roll_' + text.length + '_' + text.slice(-32);
   let results = context.state.get(cacheKey);
 
@@ -42,7 +42,7 @@
       const isDis = mode === 'dis' || mode === 'disadvantage';
 
       if ((isAdv || isDis) && rolls.length >= 2) {
-        // Pick highest (adv) or lowest (dis); drop the rest
+        // 取最高（adv）或最低（dis）；其余丢弃
         const picked = isAdv ? Math.max(...rolls) : Math.min(...rolls);
         const pickedIdx = rolls.indexOf(picked);
         kept = [picked];
@@ -64,6 +64,6 @@
     const line = results
       .map(r => '🎲 ' + r.formula + ' → ' + r.sum + '   [' + r.keptStr + ']' + r.note)
       .join('  ·  ');
-    context.chat.injectMessage('[Dice] ' + line, 'system');
+    context.chat.injectMessage('[骰子] ' + line, 'system');
   }
 })();
